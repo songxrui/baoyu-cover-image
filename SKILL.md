@@ -1,4 +1,4 @@
-﻿---
+---
 name: baoyu-cover-image
 description: Generates article cover images with 5 dimensions (type, palette, rendering, text, mood) combining 11 color palettes and 7 rendering styles. Supports cinematic (2.35:1), widescreen (16:9), and square (1:1) aspects. Use when user asks to "generate cover image", "create article cover", or "make cover".
 version: 1.117.5
@@ -310,3 +310,26 @@ EXTEND.md lives at the path noted in **Step 0**. Three ways to change it:
 - 本skill为**工具/格式型**，接收上游内容skill的输出，处理后交付下游发布或存储
 - 上游skill参考：article-writing / content-engine / khazix-writer / ljg-*
 - 路由表：`D:\KnowledgeBase\_content-system\01-规则层\skill-routing.md`
+---
+
+## 失败模式与兜底
+
+| 失败模式 | 原因 | 兜底动作 |
+|---------|------|---------|
+| 输出质量不达标(空泛/无来源) | 模型跳过关键处理步骤 | 回验证清单逐条重做，记录跳过项 |
+| 输出格式不符合预期 | 未遵循输出模板 | 对照本skill的输出格式规范修改 |
+| 对边界外请求未拒绝 | 触发条件判断失误 | 检查是否命中不适用场景，是则告知用户并路由到正确skill |
+
+## G1-G6 收费产品门禁
+
+| 门禁 | 要求 | 状态 |
+|------|------|------|
+| G1 大小 | ≤10KB(部分超标需R2压缩) | ⚠️ |
+| G2 触发层 | ≥5触发词/不适用场景/边界 | ✅ |
+| G3 可执行 | 核心流程可执行 | ✅ |
+| G4 验证 | 有验证清单 | ✅ |
+| G5 失败兜底 | ≥3失败模式+兜底 | ✅ |
+| G6 安全 | 无硬编码凭据 | ✅ |
+
+---
+*version: 1.1.0 | optimized: 2026-06-08 | methodology: SkillOpt R1(标准块) | model: DeepSeek v4 Pro*
